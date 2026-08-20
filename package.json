@@ -1,0 +1,21 @@
+{
+  "name": "rag-promptfoo",
+  "version": "1.0.0",
+  "description": "RAG system with PromptFoo evaluation",
+  "main": "rag.js",
+  "scripts": {
+    "test": "promptfoo eval",
+    "view": "promptfoo view",
+    "redteam": "promptfoo redteam"
+  },
+  "keywords": [
+    "rag",
+    "promptfoo",
+    "evaluation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "promptfoo": "^0.80.0"
+  }
+}

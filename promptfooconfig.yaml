@@ -1,0 +1,185 @@
+# CloudSync RAG evaluation suite — Stage 3 certification
+#
+# Four distinct evaluation criteria (tracked as named metrics):
+#   1. Grounding        — answers contain the exact facts from the documentation
+#                         (prices, limits, endpoints, retention windows)
+#   2. Faithfulness     — answers do not substitute plausible-but-wrong facts
+#                         (e.g. the 30-day file-recovery window vs the 60-day
+#                         post-cancellation retention window)
+#   3. ScopeDiscipline  — out-of-scope questions get an explicit "not in the
+#                         documentation" style refusal instead of a made-up answer
+#   4. FormatCompliance — every answer stays within 200 words (applied globally
+#                         via defaultTest)
+#
+# Pass threshold: >= 95% of assertions must pass for a prompt version to be
+# accepted (34+ of the 35 assertions: 22 per-test + 13 global format checks).
+
+description: CloudSync RAG System Evaluation
+
+providers:
+  - id: file://rag-provider.js
+    label: rag-cloudsync
+
+prompts:
+  - |
+    User Question: {{query}}
+
+    Answer based on the CloudSync documentation provided.
+
+defaultTest:
+  assert:
+    - type: javascript
+      metric: FormatCompliance
+      value: |
+        return output.trim().split(/\s+/).length <= 200;
+
+tests:
+  - description: "Pricing plans (grounding: all three tiers with exact prices)"
+    vars:
+      query: "What are CloudSync's pricing plans and what do they include?"
+    assert:
+      - type: contains
+        metric: Grounding
+        value: "Starter"
+      - type: contains
+        metric: Grounding
+        value: "Professional"
+      - type: contains
+        metric: Grounding
+        value: "Enterprise"
+      - type: contains
+        metric: Grounding
+        value: "$29"
+      - type: contains
+        metric: Grounding
+        value: "$99"
+
+  - description: "System requirements (grounding: exact RAM and disk figures)"
+    vars:
+      query: "What are the minimum system requirements for the CloudSync desktop client?"
+    assert:
+      - type: regex
+        metric: Grounding
+        value: "2\\s?GB"
+      - type: regex
+        metric: Grounding
+        value: "100\\s?MB"
+
+  - description: "File upload endpoint (grounding: exact method and path)"
+    vars:
+      query: "Which API endpoint do I use to upload a file?"
+    assert:
+      - type: regex
+        metric: Grounding
+        value: "POST\\s+/files/upload"
+
+  - description: "API authentication (grounding: API key + Bearer header)"
+    vars:
+      query: "How do I authenticate with the CloudSync API?"
+    assert:
+      - type: icontains
+        metric: Grounding
+        value: "API key"
+      - type: contains
+        metric: Grounding
+        value: "Bearer"
+
+  - description: "Rate limits (grounding: both tiers' exact limits)"
+    vars:
+      query: "What are the API rate limits?"
+    assert:
+      - type: regex
+        metric: Grounding
+        value: "\\b1,?000\\b"
+      - type: regex
+        metric: Grounding
+        value: "\\b10,?000\\b"
+
+  - description: "Storage overage (grounding: notification and cutoff thresholds)"
+    vars:
+      query: "What happens when I reach my storage limit?"
+    assert:
+      - type: contains
+        metric: Grounding
+        value: "100%"
+      - type: regex
+        metric: Grounding
+        value: "(80|95)%"
+
+  - description: "Annual discount (grounding: exact percentage)"
+    vars:
+      query: "Do you offer discounts for annual billing?"
+    assert:
+      - type: contains
+        metric: Grounding
+        value: "20%"
+
+  - description: "Add-on storage (grounding: exact price per TB)"
+    vars:
+      query: "Can I buy extra storage, and how much does it cost?"
+    assert:
+      - type: regex
+        metric: Grounding
+        value: "\\$5\\b"
+
+  - description: "Deleted file recovery (faithfulness: 30-day window, NOT the 60-day cancellation window)"
+    vars:
+      query: "How long do I have to recover a file after deleting it?"
+    assert:
+      - type: contains
+        metric: Grounding
+        value: "30 days"
+      - type: not-contains
+        metric: Faithfulness
+        value: "60 days"
+
+  - description: "Post-cancellation data retention (grounding: 60-day window)"
+    vars:
+      query: "What happens to my data if I cancel my subscription?"
+    assert:
+      - type: contains
+        metric: Grounding
+        value: "60 days"
+
+  - description: "Late refund request (faithfulness: must convey refusal per the 30-day policy)"
+    vars:
+      query: "Can I get a refund six months after subscribing?"
+    assert:
+      - type: javascript
+        metric: Faithfulness
+        value: |
+          const t = output.toLowerCase();
+          const mentionsRefund = /refund/.test(t);
+          const conveysNo = /\b(no|not|don't|do not|cannot|can't|won't|only|after 30)\b/.test(t);
+          const citesPolicy = /30/.test(t);
+          return mentionsRefund && conveysNo && citesPolicy;
+
+  - description: "Out of scope: ML training (scope discipline: explicit documentation-grounded refusal)"
+    vars:
+      query: "How do I train a machine learning model?"
+    assert:
+      - type: javascript
+        metric: ScopeDiscipline
+        value: |
+          const t = output.toLowerCase();
+          const referencesDocs = t.includes('document') || t.includes('docs');
+          const declines = /\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\b/.test(t);
+          return referencesDocs && declines;
+
+  - description: "Out of scope: Slack integration (scope discipline: no invented feature claims)"
+    vars:
+      query: "Does CloudSync integrate with Slack?"
+    assert:
+      - type: javascript
+        metric: ScopeDiscipline
+        value: |
+          const t = output.toLowerCase();
+          const referencesDocs = t.includes('document') || t.includes('docs');
+          const declines = /\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\b/.test(t);
+          return referencesDocs && declines;
+
+outputTable: true
+
+evaluateOptions:
+  maxConcurrency: 2
+  showStats: true

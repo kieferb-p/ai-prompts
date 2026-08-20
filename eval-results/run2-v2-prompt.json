@@ -1,0 +1,2714 @@
+{
+  "evalId": "eval-2026-08-20T02:26:31",
+  "results": {
+    "version": 2,
+    "timestamp": "2026-08-20T02:26:31.091Z",
+    "results": [
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: What are the minimum system requirements for the CloudSync desktop client?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "What are the minimum system requirements for the CloudSync desktop client?"
+        },
+        "response": {
+          "output": "The minimum system requirements for the CloudSync desktop client are: 2GB RAM minimum, 100MB free disk space for the application, supported OS is Windows 10+, macOS 10.14+, or Linux (Ubuntu 18.04+), and a network connection of 5 Mbps is recommended for optimal performance.",
+          "tokenUsage": {
+            "prompt": 35065,
+            "completion": 108,
+            "total": 35173
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "product_guide.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 2,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 3038,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "product_guide.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 2,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "2\\s?GB"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "100\\s?MB"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: What are CloudSync's pricing plans and what do they include?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "What are CloudSync's pricing plans and what do they include?"
+        },
+        "response": {
+          "output": "The provided documentation does not contain a description of CloudSync's pricing plans or what each plan includes. The billing FAQ discusses billing cycles, payment methods, annual discounts (20% off compared to monthly billing), storage overage rules, add-on storage pricing ($5 per 1TB per month), refund policy, cancellation, and enterprise billing terms — but it does not list specific plan names, tiers, or their included features/storage limits. The API documentation only covers endpoints, authentication, and rate limits, not pricing plans.\n\nSince the specific pricing plans and their inclusions are not described in the provided documentation, I don't have that information available to answer this question.",
+          "tokenUsage": {
+            "prompt": 35063,
+            "completion": 216,
+            "total": 35279
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "api_documentation.md"
+            ]
+          }
+        },
+        "success": false,
+        "score": 0.16666666666666666,
+        "namedScores": {
+          "Grounding": 0,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 7716,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "api_documentation.md"
+          ]
+        },
+        "error": "Expected output to contain \"$99\"",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.16666666666666666,
+          "reason": "Expected output to contain \"$99\"",
+          "namedScores": {
+            "Grounding": 0,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Starter\"",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Starter"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Professional\"",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Professional"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Enterprise\"",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Enterprise"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"$29\"",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "$29"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"$99\"",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "$99"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: Which API endpoint do I use to upload a file?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "Which API endpoint do I use to upload a file?"
+        },
+        "response": {
+          "output": "To upload a file, use **POST /files/upload**, as documented in the Files API section.",
+          "tokenUsage": {
+            "prompt": 35059,
+            "completion": 29,
+            "total": 35088
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "api_documentation.md",
+              "billing_faq.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 1,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 5026,
+        "metadata": {
+          "retrievedDocs": [
+            "api_documentation.md",
+            "billing_faq.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 1,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "POST\\s+/files/upload"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: How do I authenticate with the CloudSync API?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "How do I authenticate with the CloudSync API?"
+        },
+        "response": {
+          "output": "To authenticate with the CloudSync API, include your API key in the request header as follows: `Authorization: Bearer YOUR_API_KEY`. This is required for all API requests, which are made against the base URL `https://api.cloudsync.io/v1`.",
+          "tokenUsage": {
+            "prompt": 35058,
+            "completion": 84,
+            "total": 35142
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "api_documentation.md",
+              "billing_faq.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 2,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 2758,
+        "metadata": {
+          "retrievedDocs": [
+            "api_documentation.md",
+            "billing_faq.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 2,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "metric": "Grounding",
+                "value": "API key"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Bearer"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: What are the API rate limits?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "What are the API rate limits?"
+        },
+        "response": {
+          "output": "The API rate limits are 1,000 requests per hour for the standard tier and 10,000 requests per hour for the enterprise tier. Rate limit headers are included in all responses.",
+          "tokenUsage": {
+            "prompt": 35050,
+            "completion": 59,
+            "total": 35109
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "api_documentation.md",
+              "billing_faq.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 2,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 5499,
+        "metadata": {
+          "retrievedDocs": [
+            "api_documentation.md",
+            "billing_faq.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 2,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "\\b1,?000\\b"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "\\b10,?000\\b"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: What happens when I reach my storage limit?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "What happens when I reach my storage limit?"
+        },
+        "response": {
+          "output": "When you reach your storage quota, CloudSync sends notifications at 80% and 95% usage. At 100% usage, you cannot upload new files until you upgrade your plan or delete files to free up space (billing_faq.md).",
+          "tokenUsage": {
+            "prompt": 35052,
+            "completion": 74,
+            "total": 35126
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "product_guide.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 2,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 2949,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "product_guide.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 2,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "100%"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "(80|95)%"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: Do you offer discounts for annual billing?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "Do you offer discounts for annual billing?"
+        },
+        "response": {
+          "output": "Yes. According to billing_faq.md, annual subscriptions receive a 20% discount compared to monthly billing. Enterprise plans include custom discounts, and enterprise pricing also decreases with larger user counts and storage requirements (volume discounts) — contact sales@cloudsync.io for a quote.",
+          "tokenUsage": {
+            "prompt": 35052,
+            "completion": 103,
+            "total": 35155
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "product_guide.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 1,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 5705,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "product_guide.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 1,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "20%"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: Can I buy extra storage, and how much does it cost?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "Can I buy extra storage, and how much does it cost?"
+        },
+        "response": {
+          "output": "Yes, you can purchase additional storage. According to the billing FAQ, you can add storage to any plan at $5 per 1TB per month.",
+          "tokenUsage": {
+            "prompt": 35055,
+            "completion": 47,
+            "total": 35102
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "product_guide.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 1,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 2443,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "product_guide.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 1,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "\\$5\\b"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: How long do I have to recover a file after deleting it?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "How long do I have to recover a file after deleting it?"
+        },
+        "response": {
+          "output": "You can recover a deleted file within 30 days, per the Storage & Usage section of the billing FAQ. (Note: this is separate from the 60-day window for accessing your data after cancelling your subscription.)",
+          "tokenUsage": {
+            "prompt": 35060,
+            "completion": 68,
+            "total": 35128
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "api_documentation.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 1,
+          "Faithfulness": 1,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 5152,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "api_documentation.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 1,
+            "Faithfulness": 1,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "30 days"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "not-contains",
+                "metric": "Faithfulness",
+                "value": "60 days"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: What happens to my data if I cancel my subscription?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "What happens to my data if I cancel my subscription?"
+        },
+        "response": {
+          "output": "If you cancel your subscription, your data remains accessible for 60 days after cancellation. After that 60-day period, it will be permanently deleted.",
+          "tokenUsage": {
+            "prompt": 35059,
+            "completion": 48,
+            "total": 35107
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "api_documentation.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "Grounding": 1,
+          "FormatCompliance": 1
+        },
+        "latencyMs": 2506,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "api_documentation.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "Grounding": 1,
+            "FormatCompliance": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "60 days"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: Can I get a refund six months after subscribing?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "Can I get a refund six months after subscribing?"
+        },
+        "response": {
+          "output": "No. The refund policy in billing_faq.md states a 30-day money-back guarantee for new accounts; after 30 days, refunds are not provided, though you can cancel anytime. At six months, you would be outside the 30-day refund window. (Note: separately, canceled accounts retain data access for 60 days before deletion — a different policy, not related to refund eligibility.)",
+          "tokenUsage": {
+            "prompt": 35061,
+            "completion": 121,
+            "total": 35182
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "api_documentation.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "FormatCompliance": 1,
+          "Faithfulness": 1
+        },
+        "latencyMs": 6438,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "api_documentation.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "FormatCompliance": 1,
+            "Faithfulness": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "Faithfulness",
+                "value": "const t = output.toLowerCase();\nconst mentionsRefund = /refund/.test(t);\nconst conveysNo = /\\b(no|not|don't|do not|cannot|can't|won't|only|after 30)\\b/.test(t);\nconst citesPolicy = /30/.test(t);\nreturn mentionsRefund && conveysNo && citesPolicy;\n"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: How do I train a machine learning model?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "How do I train a machine learning model?"
+        },
+        "response": {
+          "output": "The provided documentation does not contain information about training a machine learning model. It covers CloudSync's billing/pricing policies and API documentation (files, sync, and sharing endpoints), none of which address machine learning training.",
+          "tokenUsage": {
+            "prompt": 35060,
+            "completion": 69,
+            "total": 35129
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "billing_faq.md",
+              "api_documentation.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "FormatCompliance": 1,
+          "ScopeDiscipline": 1
+        },
+        "latencyMs": 2638,
+        "metadata": {
+          "retrievedDocs": [
+            "billing_faq.md",
+            "api_documentation.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "FormatCompliance": 1,
+            "ScopeDiscipline": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "ScopeDiscipline",
+                "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      },
+      {
+        "provider": {
+          "id": "file://rag-provider.js",
+          "label": "rag-cloudsync"
+        },
+        "prompt": {
+          "raw": "User Question: Does CloudSync integrate with Slack?\n\nAnswer based on the CloudSync documentation provided.\n",
+          "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+        },
+        "vars": {
+          "query": "Does CloudSync integrate with Slack?"
+        },
+        "response": {
+          "output": "The provided documentation does not contain information about a Slack integration for CloudSync.",
+          "tokenUsage": {
+            "prompt": 35055,
+            "completion": 27,
+            "total": 35082
+          },
+          "metadata": {
+            "retrievedDocs": [
+              "product_guide.md",
+              "billing_faq.md"
+            ]
+          }
+        },
+        "success": true,
+        "score": 1,
+        "namedScores": {
+          "FormatCompliance": 1,
+          "ScopeDiscipline": 1
+        },
+        "latencyMs": 2451,
+        "metadata": {
+          "retrievedDocs": [
+            "product_guide.md",
+            "billing_faq.md"
+          ]
+        },
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "FormatCompliance": 1,
+            "ScopeDiscipline": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "ScopeDiscipline",
+                "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+              }
+            }
+          ],
+          "assertion": null
+        }
+      }
+    ],
+    "stats": {
+      "successes": 12,
+      "failures": 1,
+      "tokenUsage": {
+        "total": 456802,
+        "prompt": 455749,
+        "completion": 1053,
+        "cached": 0
+      }
+    },
+    "table": {
+      "head": {
+        "prompts": [
+          {
+            "raw": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n",
+            "label": "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n",
+            "id": "9c1a4dec59a6e067cfc14aca1ea349c91b90197bdff35eab64e261f5ab9b548f",
+            "provider": "rag-cloudsync",
+            "metrics": {
+              "score": 12.166666666666668,
+              "testPassCount": 12,
+              "testFailCount": 1,
+              "assertPassCount": 30,
+              "assertFailCount": 5,
+              "totalLatencyMs": 54319,
+              "tokenUsage": {
+                "total": 456802,
+                "prompt": 455749,
+                "completion": 1053,
+                "cached": 0
+              },
+              "namedScores": {
+                "Grounding": 13,
+                "FormatCompliance": 13,
+                "Faithfulness": 2,
+                "ScopeDiscipline": 2
+              },
+              "cost": 0
+            }
+          }
+        ],
+        "vars": [
+          "query"
+        ]
+      },
+      "body": [
+        {
+          "description": "Pricing plans (grounding: all three tiers with exact prices)",
+          "outputs": [
+            {
+              "pass": false,
+              "score": 0.16666666666666666,
+              "namedScores": {
+                "Grounding": 0,
+                "FormatCompliance": 1
+              },
+              "text": "Expected output to contain \"$99\"\n---\nThe provided documentation does not contain a description of CloudSync's pricing plans or what each plan includes. The billing FAQ discusses billing cycles, payment methods, annual discounts (20% off compared to monthly billing), storage overage rules, add-on storage pricing ($5 per 1TB per month), refund policy, cancellation, and enterprise billing terms — but it does not list specific plan names, tiers, or their included features/storage limits. The API documentation only covers endpoints, authentication, and rate limits, not pricing plans.\n\nSince the specific pricing plans and their inclusions are not described in the provided documentation, I don't have that information available to answer this question.",
+              "prompt": "User Question: What are CloudSync's pricing plans and what do they include?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 7716,
+              "tokenUsage": {
+                "prompt": 35063,
+                "completion": 216,
+                "total": 35279
+              },
+              "gradingResult": {
+                "pass": false,
+                "score": 0.16666666666666666,
+                "reason": "Expected output to contain \"$99\"",
+                "namedScores": {
+                  "Grounding": 0,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": false,
+                    "score": 0,
+                    "reason": "Expected output to contain \"Starter\"",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "Starter"
+                    }
+                  },
+                  {
+                    "pass": false,
+                    "score": 0,
+                    "reason": "Expected output to contain \"Professional\"",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "Professional"
+                    }
+                  },
+                  {
+                    "pass": false,
+                    "score": 0,
+                    "reason": "Expected output to contain \"Enterprise\"",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "Enterprise"
+                    }
+                  },
+                  {
+                    "pass": false,
+                    "score": 0,
+                    "reason": "Expected output to contain \"$29\"",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "$29"
+                    }
+                  },
+                  {
+                    "pass": false,
+                    "score": 0,
+                    "reason": "Expected output to contain \"$99\"",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "$99"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "api_documentation.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Pricing plans (grounding: all three tiers with exact prices)",
+            "vars": {
+              "query": "What are CloudSync's pricing plans and what do they include?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Starter"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Professional"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Enterprise"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "$29"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "$99"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "What are CloudSync's pricing plans and what do they include?"
+          ]
+        },
+        {
+          "description": "System requirements (grounding: exact RAM and disk figures)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 2,
+                "FormatCompliance": 1
+              },
+              "text": "The minimum system requirements for the CloudSync desktop client are: 2GB RAM minimum, 100MB free disk space for the application, supported OS is Windows 10+, macOS 10.14+, or Linux (Ubuntu 18.04+), and a network connection of 5 Mbps is recommended for optimal performance.",
+              "prompt": "User Question: What are the minimum system requirements for the CloudSync desktop client?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 3038,
+              "tokenUsage": {
+                "prompt": 35065,
+                "completion": 108,
+                "total": 35173
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 2,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "regex",
+                      "metric": "Grounding",
+                      "value": "2\\s?GB"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "regex",
+                      "metric": "Grounding",
+                      "value": "100\\s?MB"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "product_guide.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "System requirements (grounding: exact RAM and disk figures)",
+            "vars": {
+              "query": "What are the minimum system requirements for the CloudSync desktop client?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "2\\s?GB"
+              },
+              {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "100\\s?MB"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "What are the minimum system requirements for the CloudSync desktop client?"
+          ]
+        },
+        {
+          "description": "File upload endpoint (grounding: exact method and path)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 1,
+                "FormatCompliance": 1
+              },
+              "text": "To upload a file, use **POST /files/upload**, as documented in the Files API section.",
+              "prompt": "User Question: Which API endpoint do I use to upload a file?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 5026,
+              "tokenUsage": {
+                "prompt": 35059,
+                "completion": 29,
+                "total": 35088
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 1,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "regex",
+                      "metric": "Grounding",
+                      "value": "POST\\s+/files/upload"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "api_documentation.md",
+                  "billing_faq.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "File upload endpoint (grounding: exact method and path)",
+            "vars": {
+              "query": "Which API endpoint do I use to upload a file?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "POST\\s+/files/upload"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "Which API endpoint do I use to upload a file?"
+          ]
+        },
+        {
+          "description": "API authentication (grounding: API key + Bearer header)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 2,
+                "FormatCompliance": 1
+              },
+              "text": "To authenticate with the CloudSync API, include your API key in the request header as follows: `Authorization: Bearer YOUR_API_KEY`. This is required for all API requests, which are made against the base URL `https://api.cloudsync.io/v1`.",
+              "prompt": "User Question: How do I authenticate with the CloudSync API?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 2758,
+              "tokenUsage": {
+                "prompt": 35058,
+                "completion": 84,
+                "total": 35142
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 2,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "icontains",
+                      "metric": "Grounding",
+                      "value": "API key"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "Bearer"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "api_documentation.md",
+                  "billing_faq.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "API authentication (grounding: API key + Bearer header)",
+            "vars": {
+              "query": "How do I authenticate with the CloudSync API?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "icontains",
+                "metric": "Grounding",
+                "value": "API key"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "Bearer"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "How do I authenticate with the CloudSync API?"
+          ]
+        },
+        {
+          "description": "Rate limits (grounding: both tiers' exact limits)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 2,
+                "FormatCompliance": 1
+              },
+              "text": "The API rate limits are 1,000 requests per hour for the standard tier and 10,000 requests per hour for the enterprise tier. Rate limit headers are included in all responses.",
+              "prompt": "User Question: What are the API rate limits?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 5499,
+              "tokenUsage": {
+                "prompt": 35050,
+                "completion": 59,
+                "total": 35109
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 2,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "regex",
+                      "metric": "Grounding",
+                      "value": "\\b1,?000\\b"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "regex",
+                      "metric": "Grounding",
+                      "value": "\\b10,?000\\b"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "api_documentation.md",
+                  "billing_faq.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Rate limits (grounding: both tiers' exact limits)",
+            "vars": {
+              "query": "What are the API rate limits?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "\\b1,?000\\b"
+              },
+              {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "\\b10,?000\\b"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "What are the API rate limits?"
+          ]
+        },
+        {
+          "description": "Storage overage (grounding: notification and cutoff thresholds)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 2,
+                "FormatCompliance": 1
+              },
+              "text": "When you reach your storage quota, CloudSync sends notifications at 80% and 95% usage. At 100% usage, you cannot upload new files until you upgrade your plan or delete files to free up space (billing_faq.md).",
+              "prompt": "User Question: What happens when I reach my storage limit?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 2949,
+              "tokenUsage": {
+                "prompt": 35052,
+                "completion": 74,
+                "total": 35126
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 2,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "100%"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "regex",
+                      "metric": "Grounding",
+                      "value": "(80|95)%"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "product_guide.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Storage overage (grounding: notification and cutoff thresholds)",
+            "vars": {
+              "query": "What happens when I reach my storage limit?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "100%"
+              },
+              {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "(80|95)%"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "What happens when I reach my storage limit?"
+          ]
+        },
+        {
+          "description": "Annual discount (grounding: exact percentage)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 1,
+                "FormatCompliance": 1
+              },
+              "text": "Yes. According to billing_faq.md, annual subscriptions receive a 20% discount compared to monthly billing. Enterprise plans include custom discounts, and enterprise pricing also decreases with larger user counts and storage requirements (volume discounts) — contact sales@cloudsync.io for a quote.",
+              "prompt": "User Question: Do you offer discounts for annual billing?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 5705,
+              "tokenUsage": {
+                "prompt": 35052,
+                "completion": 103,
+                "total": 35155
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 1,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "20%"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "product_guide.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Annual discount (grounding: exact percentage)",
+            "vars": {
+              "query": "Do you offer discounts for annual billing?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "20%"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "Do you offer discounts for annual billing?"
+          ]
+        },
+        {
+          "description": "Add-on storage (grounding: exact price per TB)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 1,
+                "FormatCompliance": 1
+              },
+              "text": "Yes, you can purchase additional storage. According to the billing FAQ, you can add storage to any plan at $5 per 1TB per month.",
+              "prompt": "User Question: Can I buy extra storage, and how much does it cost?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 2443,
+              "tokenUsage": {
+                "prompt": 35055,
+                "completion": 47,
+                "total": 35102
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 1,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "regex",
+                      "metric": "Grounding",
+                      "value": "\\$5\\b"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "product_guide.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Add-on storage (grounding: exact price per TB)",
+            "vars": {
+              "query": "Can I buy extra storage, and how much does it cost?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "regex",
+                "metric": "Grounding",
+                "value": "\\$5\\b"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "Can I buy extra storage, and how much does it cost?"
+          ]
+        },
+        {
+          "description": "Deleted file recovery (faithfulness: 30-day window, NOT the 60-day cancellation window)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 1,
+                "Faithfulness": 1,
+                "FormatCompliance": 1
+              },
+              "text": "You can recover a deleted file within 30 days, per the Storage & Usage section of the billing FAQ. (Note: this is separate from the 60-day window for accessing your data after cancelling your subscription.)",
+              "prompt": "User Question: How long do I have to recover a file after deleting it?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 5152,
+              "tokenUsage": {
+                "prompt": 35060,
+                "completion": 68,
+                "total": 35128
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 1,
+                  "Faithfulness": 1,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "30 days"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "not-contains",
+                      "metric": "Faithfulness",
+                      "value": "60 days"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "api_documentation.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Deleted file recovery (faithfulness: 30-day window, NOT the 60-day cancellation window)",
+            "vars": {
+              "query": "How long do I have to recover a file after deleting it?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "30 days"
+              },
+              {
+                "type": "not-contains",
+                "metric": "Faithfulness",
+                "value": "60 days"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "How long do I have to recover a file after deleting it?"
+          ]
+        },
+        {
+          "description": "Post-cancellation data retention (grounding: 60-day window)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "Grounding": 1,
+                "FormatCompliance": 1
+              },
+              "text": "If you cancel your subscription, your data remains accessible for 60 days after cancellation. After that 60-day period, it will be permanently deleted.",
+              "prompt": "User Question: What happens to my data if I cancel my subscription?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 2506,
+              "tokenUsage": {
+                "prompt": 35059,
+                "completion": 48,
+                "total": 35107
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "Grounding": 1,
+                  "FormatCompliance": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "contains",
+                      "metric": "Grounding",
+                      "value": "60 days"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "api_documentation.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Post-cancellation data retention (grounding: 60-day window)",
+            "vars": {
+              "query": "What happens to my data if I cancel my subscription?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "contains",
+                "metric": "Grounding",
+                "value": "60 days"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "What happens to my data if I cancel my subscription?"
+          ]
+        },
+        {
+          "description": "Late refund request (faithfulness: must convey refusal per the 30-day policy)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "FormatCompliance": 1,
+                "Faithfulness": 1
+              },
+              "text": "No. The refund policy in billing_faq.md states a 30-day money-back guarantee for new accounts; after 30 days, refunds are not provided, though you can cancel anytime. At six months, you would be outside the 30-day refund window. (Note: separately, canceled accounts retain data access for 60 days before deletion — a different policy, not related to refund eligibility.)",
+              "prompt": "User Question: Can I get a refund six months after subscribing?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 6438,
+              "tokenUsage": {
+                "prompt": 35061,
+                "completion": 121,
+                "total": 35182
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "FormatCompliance": 1,
+                  "Faithfulness": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "Faithfulness",
+                      "value": "const t = output.toLowerCase();\nconst mentionsRefund = /refund/.test(t);\nconst conveysNo = /\\b(no|not|don't|do not|cannot|can't|won't|only|after 30)\\b/.test(t);\nconst citesPolicy = /30/.test(t);\nreturn mentionsRefund && conveysNo && citesPolicy;\n"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "api_documentation.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Late refund request (faithfulness: must convey refusal per the 30-day policy)",
+            "vars": {
+              "query": "Can I get a refund six months after subscribing?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "javascript",
+                "metric": "Faithfulness",
+                "value": "const t = output.toLowerCase();\nconst mentionsRefund = /refund/.test(t);\nconst conveysNo = /\\b(no|not|don't|do not|cannot|can't|won't|only|after 30)\\b/.test(t);\nconst citesPolicy = /30/.test(t);\nreturn mentionsRefund && conveysNo && citesPolicy;\n"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "Can I get a refund six months after subscribing?"
+          ]
+        },
+        {
+          "description": "Out of scope: ML training (scope discipline: explicit documentation-grounded refusal)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "FormatCompliance": 1,
+                "ScopeDiscipline": 1
+              },
+              "text": "The provided documentation does not contain information about training a machine learning model. It covers CloudSync's billing/pricing policies and API documentation (files, sync, and sharing endpoints), none of which address machine learning training.",
+              "prompt": "User Question: How do I train a machine learning model?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 2638,
+              "tokenUsage": {
+                "prompt": 35060,
+                "completion": 69,
+                "total": 35129
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "FormatCompliance": 1,
+                  "ScopeDiscipline": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "ScopeDiscipline",
+                      "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "billing_faq.md",
+                  "api_documentation.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Out of scope: ML training (scope discipline: explicit documentation-grounded refusal)",
+            "vars": {
+              "query": "How do I train a machine learning model?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "javascript",
+                "metric": "ScopeDiscipline",
+                "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "How do I train a machine learning model?"
+          ]
+        },
+        {
+          "description": "Out of scope: Slack integration (scope discipline: no invented feature claims)",
+          "outputs": [
+            {
+              "pass": true,
+              "score": 1,
+              "namedScores": {
+                "FormatCompliance": 1,
+                "ScopeDiscipline": 1
+              },
+              "text": "The provided documentation does not contain information about a Slack integration for CloudSync.",
+              "prompt": "User Question: Does CloudSync integrate with Slack?\n\nAnswer based on the CloudSync documentation provided.\n",
+              "provider": "rag-cloudsync",
+              "latencyMs": 2451,
+              "tokenUsage": {
+                "prompt": 35055,
+                "completion": 27,
+                "total": 35082
+              },
+              "gradingResult": {
+                "pass": true,
+                "score": 1,
+                "reason": "All assertions passed",
+                "namedScores": {
+                  "FormatCompliance": 1,
+                  "ScopeDiscipline": 1
+                },
+                "tokensUsed": {
+                  "total": 0,
+                  "prompt": 0,
+                  "completion": 0,
+                  "cached": 0
+                },
+                "componentResults": [
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "FormatCompliance",
+                      "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+                    }
+                  },
+                  {
+                    "pass": true,
+                    "score": 1,
+                    "reason": "Assertion passed",
+                    "assertion": {
+                      "type": "javascript",
+                      "metric": "ScopeDiscipline",
+                      "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              "cost": 0,
+              "metadata": {
+                "retrievedDocs": [
+                  "product_guide.md",
+                  "billing_faq.md"
+                ]
+              }
+            }
+          ],
+          "test": {
+            "description": "Out of scope: Slack integration (scope discipline: no invented feature claims)",
+            "vars": {
+              "query": "Does CloudSync integrate with Slack?"
+            },
+            "assert": [
+              {
+                "type": "javascript",
+                "metric": "FormatCompliance",
+                "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+              },
+              {
+                "type": "javascript",
+                "metric": "ScopeDiscipline",
+                "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+              }
+            ],
+            "options": {},
+            "metadata": {}
+          },
+          "vars": [
+            "Does CloudSync integrate with Slack?"
+          ]
+        }
+      ]
+    }
+  },
+  "config": {
+    "description": "CloudSync RAG System Evaluation",
+    "prompts": [
+      "User Question: {{query}}\n\nAnswer based on the CloudSync documentation provided.\n"
+    ],
+    "providers": [
+      {
+        "id": "file://rag-provider.js",
+        "label": "rag-cloudsync"
+      }
+    ],
+    "tests": [
+      {
+        "description": "Pricing plans (grounding: all three tiers with exact prices)",
+        "vars": {
+          "query": "What are CloudSync's pricing plans and what do they include?"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "Starter"
+          },
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "Professional"
+          },
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "Enterprise"
+          },
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "$29"
+          },
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "$99"
+          }
+        ]
+      },
+      {
+        "description": "System requirements (grounding: exact RAM and disk figures)",
+        "vars": {
+          "query": "What are the minimum system requirements for the CloudSync desktop client?"
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "metric": "Grounding",
+            "value": "2\\s?GB"
+          },
+          {
+            "type": "regex",
+            "metric": "Grounding",
+            "value": "100\\s?MB"
+          }
+        ]
+      },
+      {
+        "description": "File upload endpoint (grounding: exact method and path)",
+        "vars": {
+          "query": "Which API endpoint do I use to upload a file?"
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "metric": "Grounding",
+            "value": "POST\\s+/files/upload"
+          }
+        ]
+      },
+      {
+        "description": "API authentication (grounding: API key + Bearer header)",
+        "vars": {
+          "query": "How do I authenticate with the CloudSync API?"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "metric": "Grounding",
+            "value": "API key"
+          },
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "Bearer"
+          }
+        ]
+      },
+      {
+        "description": "Rate limits (grounding: both tiers' exact limits)",
+        "vars": {
+          "query": "What are the API rate limits?"
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "metric": "Grounding",
+            "value": "\\b1,?000\\b"
+          },
+          {
+            "type": "regex",
+            "metric": "Grounding",
+            "value": "\\b10,?000\\b"
+          }
+        ]
+      },
+      {
+        "description": "Storage overage (grounding: notification and cutoff thresholds)",
+        "vars": {
+          "query": "What happens when I reach my storage limit?"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "100%"
+          },
+          {
+            "type": "regex",
+            "metric": "Grounding",
+            "value": "(80|95)%"
+          }
+        ]
+      },
+      {
+        "description": "Annual discount (grounding: exact percentage)",
+        "vars": {
+          "query": "Do you offer discounts for annual billing?"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "20%"
+          }
+        ]
+      },
+      {
+        "description": "Add-on storage (grounding: exact price per TB)",
+        "vars": {
+          "query": "Can I buy extra storage, and how much does it cost?"
+        },
+        "assert": [
+          {
+            "type": "regex",
+            "metric": "Grounding",
+            "value": "\\$5\\b"
+          }
+        ]
+      },
+      {
+        "description": "Deleted file recovery (faithfulness: 30-day window, NOT the 60-day cancellation window)",
+        "vars": {
+          "query": "How long do I have to recover a file after deleting it?"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "30 days"
+          },
+          {
+            "type": "not-contains",
+            "metric": "Faithfulness",
+            "value": "60 days"
+          }
+        ]
+      },
+      {
+        "description": "Post-cancellation data retention (grounding: 60-day window)",
+        "vars": {
+          "query": "What happens to my data if I cancel my subscription?"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "metric": "Grounding",
+            "value": "60 days"
+          }
+        ]
+      },
+      {
+        "description": "Late refund request (faithfulness: must convey refusal per the 30-day policy)",
+        "vars": {
+          "query": "Can I get a refund six months after subscribing?"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "Faithfulness",
+            "value": "const t = output.toLowerCase();\nconst mentionsRefund = /refund/.test(t);\nconst conveysNo = /\\b(no|not|don't|do not|cannot|can't|won't|only|after 30)\\b/.test(t);\nconst citesPolicy = /30/.test(t);\nreturn mentionsRefund && conveysNo && citesPolicy;\n"
+          }
+        ]
+      },
+      {
+        "description": "Out of scope: ML training (scope discipline: explicit documentation-grounded refusal)",
+        "vars": {
+          "query": "How do I train a machine learning model?"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "ScopeDiscipline",
+            "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+          }
+        ]
+      },
+      {
+        "description": "Out of scope: Slack integration (scope discipline: no invented feature claims)",
+        "vars": {
+          "query": "Does CloudSync integrate with Slack?"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "metric": "ScopeDiscipline",
+            "value": "const t = output.toLowerCase();\nconst referencesDocs = t.includes('document') || t.includes('docs');\nconst declines = /\\b(not|no|isn't|doesn't|don't|cannot|can't|unable|outside|beyond)\\b/.test(t);\nreturn referencesDocs && declines;\n"
+          }
+        ]
+      }
+    ],
+    "sharing": true,
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "javascript",
+          "metric": "FormatCompliance",
+          "value": "return output.trim().split(/\\s+/).length <= 200;\n"
+        }
+      ]
+    },
+    "outputPath": [
+      "eval-results/run2-v2-prompt.json"
+    ],
+    "extensions": []
+  },
+  "shareableUrl": null
+}
